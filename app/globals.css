@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6f3eb;
+  --color-card: #fffdf8;
+  --color-ink: #24392f;
+  --color-primary: #244c39;
+  --color-primary-dark: #1b3a2b;
+  --color-gold: #c8a95d;
+  --color-gold-dark: #8b7143;
+  --color-muted: #59665d;
+  --color-line: #e4e0d4;
+  --color-soft: #e5eadf;
+  --color-danger: #a33a2c;
+  --font-sans: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(23 39 31 / 0.55);
+}
+
+dialog {
+  color: var(--color-ink);
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-white hover:bg-primary-dark;
+}
+@utility btn-secondary {
+  @apply btn bg-[#e8e8df] text-ink hover:bg-[#dcdcd0];
+}
+@utility btn-ghost {
+  @apply btn bg-transparent text-ink hover:bg-soft;
+}
+@utility btn-danger {
+  @apply btn border border-danger/40 bg-white text-danger hover:bg-red-50;
+}
+@utility panel {
+  @apply rounded-2xl border border-line bg-card p-4 sm:p-5;
+}
+@utility input {
+  @apply min-h-11 w-full min-w-0 rounded-lg border border-[#c9ccc2] bg-white px-3 py-2.5 text-base text-ink placeholder:text-[#8a9189];
+}
+@utility note {
+  @apply text-xs leading-relaxed text-muted;
+}
